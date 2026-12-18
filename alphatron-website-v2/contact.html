@@ -55,19 +55,23 @@
       <div class="container">
         <form class="form" id="project-form">
           <div class="formgrid">
-            <label>Name *<input required placeholder="Your name" /></label
+            <label>Name *<input name="name" autocomplete="name" required placeholder="Your name" /></label
             ><label
               >Business Name *<input
+                name="business"
+                autocomplete="organization"
                 required
                 placeholder="Business name" /></label
             ><label
               >Email *<input
+                name="email"
+                autocomplete="email"
                 required
                 type="email"
                 placeholder="you@example.com" /></label
-            ><label>Phone / WhatsApp<input placeholder="+263 ..." /></label
+            ><label>Phone / WhatsApp<input name="phone" autocomplete="tel" placeholder="+263 ..." /></label
             ><label
-              >Business Type<select>
+              >Business Type<select name="business-type">
                 <option>Small business</option>
                 <option>Entrepreneur</option>
                 <option>School</option>
@@ -76,7 +80,7 @@
                 <option>Other</option>
               </select></label
             ><label
-              >Service Required<select>
+              >Service Required<select name="service">
                 <option>Website Development</option>
                 <option>Website Redesign</option>
                 <option>E-Commerce</option>
@@ -89,11 +93,13 @@
           </div>
           <label
             >Main Business Goal<textarea
+              name="goal"
               required
               placeholder="What are you hoping this project will help your business achieve?"
             ></textarea></label
           ><label
             >Tell us about the project<textarea
+              name="project-details"
               required
               placeholder="Briefly describe what you need."
             ></textarea>

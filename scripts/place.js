@@ -15,16 +15,17 @@ document.getElementById("lastModified").innerHTML = "Last Modification: " + docu
 
 document.addEventListener("DOMContentLoaded", ()=> {
     const temperatureText = document.getElementById("temperature").innerText;
-    const windText = document.getElementById("windSpeech").innerText;
+    const windText = document.getElementById("windSpeed").innerText;
 
     const temperatureInt = parseFloat(temperatureText);
     const windInt = parseFloat(windText);
 
-    windChill = "N/A";
+    let windChill = "N/A";
 
-    if(temperatureInt<= 50 || windText> 3){
-    windChill = calculateWindChill(temperatureInt, windText);
+    if (temperatureInt <= 50 && windInt > 3) {
+        windChill = calculateWindChill(temperatureInt, windInt).toFixed(1);
     }
 
-    document.getElementById("chill").innerText =  windChill + "℉";
+    document.getElementById("chill").innerText =
+        windChill === "N/A" ? windChill : windChill + "℉";
 });

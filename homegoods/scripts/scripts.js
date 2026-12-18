@@ -6,8 +6,10 @@ document.addEventListener("DOMContentLoaded", () => {
     
     if (hamburger) {
         hamburger.addEventListener("click", () => {
-            navLinks.classList.toggle("active");
-            hamburger.innerHTML = navLinks.classList.contains("active") ? "✕" : "☰";
+            if (navLinks) {
+                navLinks.classList.toggle("active");
+                hamburger.innerHTML = navLinks.classList.contains("active") ? "✕" : "☰";
+            }
         });
     }
 
@@ -79,10 +81,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const backToTopBtn = document.getElementById("backToTop");
     
     window.addEventListener("scroll", () => {
-        if (window.scrollY > 300) {
-            backToTopBtn.classList.add("show");
-        } else {
-            backToTopBtn.classList.remove("show");
+        if (backToTopBtn) {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add("show");
+            } else {
+                backToTopBtn.classList.remove("show");
+            }
         }
     });
     
